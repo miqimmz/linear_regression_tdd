@@ -18,3 +18,14 @@ def test_linear_regression_on_random_data():
     # 学到的权重应接近 3，偏置应接近 2
     assert abs(model.weights[0] - 3.0) < 0.3
     assert abs(model.bias - 2.0) < 0.3
+
+
+def test_predict_returns_correct_shape():
+    model = MyOwnLinearRegression()
+    X = np.array([[1], [2], [3]])
+    y = np.array([2, 4, 6])
+
+    model.fit(X, y)
+    predictions = model.predict(X)
+
+    assert predictions.shape == y.shape
